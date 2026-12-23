@@ -18,7 +18,14 @@ def home():
             })
 
         return redirect("/")
+    total_tasks = len(tasks)
 
+    completed_tasks = sum(
+    1 for task in tasks if task["completed"]
+)
+
+    pending_tasks = total_tasks - completed_tasks
+    
     items = ""
 
     for i, task in enumerate(tasks):
@@ -41,6 +48,11 @@ def home():
     <body style="font-family:Arial; margin:40px">
 
         <h1>Student Task Tracker - Version 2</h1>
+        <h2>Task Summary</h2>
+
+<p>Total Tasks: {total_tasks}</p>
+<p>Completed Tasks: {completed_tasks}</p>
+<p>Pending Tasks: {pending_tasks}</p>
 
         <h3>Welcome! Manage your daily tasks easily.</h3>
 
