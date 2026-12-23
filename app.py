@@ -27,7 +27,6 @@ def home():
         items += f"""
         <li>
             {task['name']} - {status}
-
             <a href="/complete/{i}">Complete</a>
             <a href="/delete/{i}">Delete</a>
         </li>
@@ -41,7 +40,9 @@ def home():
 
     <body style="font-family:Arial; margin:40px">
 
-        <h1>Student Task Tracker</h1>
+        <h1>Student Task Tracker - Version 2</h1>
+
+        <h3>Welcome! Manage your daily tasks easily.</h3>
 
         <form method="post">
             <input name="task" placeholder="Enter a task" required>
@@ -49,7 +50,6 @@ def home():
         </form>
 
         <h2>My Tasks</h2>
-
         <ul>{items}</ul>
 
     </body>
